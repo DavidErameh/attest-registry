@@ -15,3 +15,5 @@ jobs:
       - run: cd apps/web && pnpm install --frozen-lockfile
       - run: cd apps/web && pnpm lint && pnpm tsc --noEmit
       - run: cd apps/web && pnpm vitest run
+      - run: cd apps/web && pnpm audit --audit-level high
+      - run: cd apps/web && pnpm build

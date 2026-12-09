@@ -14,7 +14,7 @@ from attest_api.db import create_engine_and_sessionmaker
 from attest_api.errors import ApiError, api_error_handler
 from attest_api.indexer.loop import Indexer
 from attest_api.logging import configure_logging
-from attest_api.routers import attestations, health, issuers, stats
+from attest_api.routers import attestations, auth, health, issuers, pin, stats
 from attest_api.security.headers import SecurityAndRequestIdMiddleware
 from attest_api.security.ratelimit import limiter, rate_limit_exceeded_handler
 from attest_api.settings import Settings
@@ -76,5 +76,7 @@ def create_app(
     app.include_router(attestations.router)
     app.include_router(issuers.router)
     app.include_router(stats.router)
+    app.include_router(auth.router)
+    app.include_router(pin.router)
 
     return app
