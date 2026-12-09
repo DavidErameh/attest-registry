@@ -18,7 +18,7 @@ jobs:
         with: { submodules: recursive }
       - uses: foundry-rs/foundry-toolchain@v1
       - run: cd contracts && forge build
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v7
       - run: cd services/api && uv sync --frozen
       - run: cd services/api && uv run ruff check . && uv run mypy --strict src
       - run: cd services/api && uv run pytest -q --cov=attest_api --cov-fail-under=85
