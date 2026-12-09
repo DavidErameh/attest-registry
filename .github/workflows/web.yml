@@ -1,0 +1,17 @@
+name: web
+on:
+  push: { branches: [main], paths: ["apps/web/**", "packages/abi/**", ".github/workflows/web.yml"] }
+  pull_request: { paths: ["apps/web/**", "packages/abi/**"] }
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: recursive }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: apps/web/pnpm-lock.yaml }
+      - run: cd apps/web && pnpm install --frozen-lockfile
+      - run: cd apps/web && pnpm lint && pnpm tsc --noEmit
+      - run: cd apps/web && pnpm vitest run

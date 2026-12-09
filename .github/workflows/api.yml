@@ -1,0 +1,15 @@
+name: api
+on:
+  push: { branches: [main], paths: ["services/api/**", "packages/abi/**", ".github/workflows/api.yml"] }
+  pull_request: { paths: ["services/api/**", "packages/abi/**"] }
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: recursive }
+      - uses: astral-sh/setup-uv@v5
+      - run: cd services/api && uv sync --frozen
+      - run: cd services/api && uv run ruff check . && uv run mypy --strict src
+      - run: cd services/api && uv run pytest -q
