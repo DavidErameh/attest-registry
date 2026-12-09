@@ -1,0 +1,4 @@
+testMode: assertion
+testLimit: 100000
+deployer: "0x30000"
+sender: ["0x10000", "0x20000"]

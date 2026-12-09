@@ -1,0 +1,32 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.keystore
+keystores/
+# foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/*/31337/
+contracts/broadcast/**/dry-run/
+contracts/lib/
+# node
+node_modules/
+.next/
+apps/web/.vercel/
+apps/web/test-results/
+apps/web/playwright-report/
+coverage/
+# python
+__pycache__/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.sqlite3
+# os/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
