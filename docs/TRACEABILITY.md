@@ -41,3 +41,11 @@ Maps every contract function rule (PRD Section 6.5) and security property (PRD S
 | SP6 | Ids are dense, sequential, never reused | `test_Attest_IncrementsIds`, `invariant_SP6_DenseSequentialIds` |
 | SP7 | Contract ETH balance is always `0`; plain ETH sends revert | `test_Revert_SendEth`, `invariant_SP7_ZeroEthBalance` |
 | SP8 | Ownership transfer is two-step (`Ownable2Step`) | `test_Ownable2Step_RequiresAccept` |
+
+## Mutation Sanity Check (2026-12-09)
+
+| Temporary Mutation | Expected Failure | Observed Result |
+|---|---|---|
+| Remove `NotIssuer` check in `revoke` | `test_Revert_Revoke_NotIssuer` | Failed (`next call did not revert as expected`) |
+| Remove `AlreadySuperseded` check in `attest` | `test_Revert_Supersede_AlreadySuperseded` | Failed (`next call did not revert as expected`) |
+| Skip `_activeId` clearing in `revoke` | `test_Revoke_SetsTimestamp_ClearsActiveId` | Failed (`assertion failed: 1 != 0`) |
