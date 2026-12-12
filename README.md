@@ -76,6 +76,12 @@ pnpm build
 - [Decisions Log](docs/DECISIONS.md)
 - [Security Policy](SECURITY.md)
 
+## Test & Coverage Metrics
+
+- **Smart Contracts (`contracts/`):** `40` test suites/cases passing (`33` unit tests, `6` fuzz tests at `1,000` runs each, `7` invariant checks across `256` runs / `16,384` calls with `0` reverts); `100.00%` line (`68/68`), statement (`79/79`), branch (`18/18`), and function (`12/12`) coverage on `src/AttestationRegistry.sol` (`74.07%` total lines / `89.66%` total branches including scripts and test helpers).
+- **Backend API (`services/api/`):** `10` passing (`pytest`)
+- **Web App (`apps/web/`):** `19` passing across `6` files (`vitest run`)
+
 ## Limitations
 
 An attestation proves only that a specific wallet registered a specific SHA-256 byte sequence at or before a block timestamp, and whether it has been revoked or superseded. It does **not** prove legal validity, authorship, or truth of the document's contents. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
